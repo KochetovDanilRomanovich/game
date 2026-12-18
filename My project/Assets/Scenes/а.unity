@@ -1592,9 +1592,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AutoShooter
   projectilePrefab: {fileID: 7221951123348386386, guid: 5d34db0b927827345869cf1df0d955eb, type: 3}
-  fireRate: 2
   range: 12
-  projectileDamage: 15
 --- !u!114 &1716758123
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1604,9 +1602,9 @@ MonoBehaviour:
   m_GameObject: {fileID: 1716758114}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 913f4c4fe4fac524884ae24d179de737, type: 3}
+  m_Script: {fileID: 11500000, guid: e4e5db70dfe6afb459fb34eaff2b7c8f, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: LucasoftArts.InfiniteCharacterForge.Runtime::HitFlash
+  m_EditorClassIdentifier: Assembly-CSharp::HitFlash
   flashColor: {r: 1, g: 0, b: 0, a: 1}
   duration: 0.15
   blinkInterval: 0.035
@@ -1747,6 +1745,63 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1863105804}
   m_CullTransparentMesh: 1
+--- !u!1 &1938475610
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1938475611}
+  - component: {fileID: 1938475612}
+  m_Layer: 0
+  m_Name: Weapon Spawner
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1938475611
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1938475610}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1938475612
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1938475610}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d2a1ccad4e124d0286797b00bcba09a1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Arena.Runtime::WeaponSpawner
+  weapons:
+  - {fileID: 11400000, guid: 46e7eaa4912b415e8aa59391fa00cc73, type: 2}
+  - {fileID: 11400000, guid: d725e6eff5d7406f97b18daf1aaf43dd, type: 2}
+  - {fileID: 11400000, guid: dcbd680be9344e9a81092a8f508e86e7, type: 2}
+  player: {fileID: 1716758120}
+  minSpawnDelay: 15
+  maxSpawnDelay: 30
+  minSpawnRadius: 3
+  maxSpawnRadius: 5.5
+  spawnClearRadius: 1
+  pickupRadius: 0.55
+  maxSpawnAttempts: 30
+  pickupSortingOrder: 5
 --- !u!1 &2114704195
 GameObject:
   m_ObjectHideFlags: 0
@@ -1894,7 +1949,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 993941924659587556, guid: a55c956c28454d641b1a9873974b4201, type: 3}
       propertyPath: maxHealth
-      value: 5
+      value: 100
       objectReference: {fileID: 0}
     - target: {fileID: 993941924659587556, guid: a55c956c28454d641b1a9873974b4201, type: 3}
       propertyPath: OnDeath.m_PersistentCalls.m_Calls.Array.size
@@ -2227,3 +2282,4 @@ SceneRoots:
   - {fileID: 1237510116}
   - {fileID: 1415313043}
   - {fileID: 8315273566155644038}
+  - {fileID: 1938475611}

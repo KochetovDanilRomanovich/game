@@ -15,6 +15,7 @@ GameObject:
   - component: {fileID: 8537527018865203613}
   - component: {fileID: 6664525142087444881}
   - component: {fileID: 993941924659587556}
+  - component: {fileID: 7394528173056421987}
   m_Layer: 0
   m_Name: Player
   m_TagString: Untagged
@@ -609,3 +610,16 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Health
   maxHealth: 100
+--- !u!114 &7394528173056421987
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9053076877906584903}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f5e10ac0805a42c796c3916744f472dc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Arena.Runtime::PlayerWeaponController
+  startingWeapon: {fileID: 11400000, guid: 46e7eaa4912b415e8aa59391fa00cc73, type: 2}

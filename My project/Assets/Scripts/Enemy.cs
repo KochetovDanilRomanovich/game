@@ -1,3 +1,5 @@
+using System.Collections.Generic;
+using LucasoftArts.InfiniteCharacterForge;
 using UnityEngine;
 
 public class Enemy : MonoBehaviour
@@ -11,11 +13,16 @@ public class Enemy : MonoBehaviour
     private float contactTimer;
     private Rigidbody2D rb;
     private CircleCollider2D col;
+    private Health playerHealth;
+    private PixelCharacterAnimator characterAnimator;
+    private readonly List<RaycastHit2D> blockHits = new List<RaycastHit2D>(8);
+    private ContactFilter2D blockFilter;
 
     void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
         if (rb == null) rb = gameObject.AddComponent<Rigidbody2D>();
+        characterAnimator = GetComponent<PixelCharacterAnimator>();
 
         rb.bodyType = RigidbodyType2D.Dynamic;
         rb.gravityScale = 0f;
@@ -24,6 +31,7 @@ public class Enemy : MonoBehaviour
         rb.angularDamping = 0f;
         rb.constraints = RigidbodyConstraints2D.FreezeRotation;
         rb.collisionDetectionMode = CollisionDetectionMode2D.Continuous;
+        blockFilter = new ContactFilter2D { useTriggers = false };
 
         col = GetComponentInChildren<CircleCollider2D>();
         if (col != null)
@@ -36,6 +44,7 @@ public class Enemy : MonoBehaviour
     void Start()
     {
         FindPlayer();
+        if (characterAnimator != null) characterAnimator.Play(ForgeAnimation.Run, true);
     }
 
     void FindPlayer()
@@ -46,7 +55,11 @@ public class Enemy : MonoBehaviour
             var pc = FindFirstObjectByType<PlayerController>();
             if (pc != null) playerObj = pc.gameObject;
         }
-        if (playerObj != null) player = playerObj.transform;
+        if (playerObj != null)
+        {
+            player = playerObj.transform;
+            playerHealth = playerObj.GetComponent<Health>();
+        }
     }
 
     void Update()
@@ -62,8 +75,7 @@ public class Enemy : MonoBehaviour
 
         if (dist <= stopDistance + 0.15f && contactTimer <= 0f)
         {
-            var health = player.GetComponent<Health>();
-            if (health != null) health.TakeDamage(contactDamage);
+            if (playerHealth != null) playerHealth.TakeDamage(contactDamage);
             contactTimer = contactCooldown;
         }
     }
@@ -73,15 +85,15 @@ public class Enemy : MonoBehaviour
         if (player == null || rb == null) return;
 
         Vector2 toPlayer = (Vector2)player.position - rb.position;
-        float dist = toPlayer.magnitude;
+        float distanceSqr = toPlayer.sqrMagnitude;
 
-        if (dist <= stopDistance)
+        if (distanceSqr <= stopDistance * stopDistance)
         {
             rb.linearVelocity = Vector2.zero;
             return;
         }
 
-        Vector2 dir = toPlayer.normalized;
+        Vector2 dir = toPlayer / Mathf.Sqrt(distanceSqr);
 
         // Если впереди игрок или другой враг — останавливаемся, чтобы не заходить внутрь
         if (IsBlockedAhead(dir))
@@ -90,18 +102,22 @@ public class Enemy : MonoBehaviour
             return;
         }
 
+        if (characterAnimator != null && Mathf.Abs(dir.x) > 0.01f)
+            characterAnimator.SetFacing(dir.x < 0f ? Facing.Left : Facing.Right);
+
         rb.linearVelocity = dir * moveSpeed;
     }
 
     bool IsBlockedAhead(Vector2 dir)
     {
-        var hits = Physics2D.CircleCastAll(rb.position, 0.2f, dir, 0.2f);
-        foreach (var hit in hits)
+        int hitCount = Physics2D.CircleCast(rb.position, 0.2f, dir, blockFilter, blockHits, 0.2f);
+        for (int i = 0; i < hitCount; i++)
         {
-            if (hit.collider == null || hit.collider.isTrigger) continue;
-            if (hit.collider.gameObject == gameObject) continue;
-            if (hit.collider.GetComponentInParent<Enemy>() != null) return true;
-            if (hit.collider.GetComponentInParent<PlayerController>() != null) return true;
+            Collider2D hitCollider = blockHits[i].collider;
+            if (hitCollider == null || hitCollider.isTrigger) continue;
+            if (hitCollider.gameObject == gameObject) continue;
+            if (hitCollider.GetComponentInParent<Enemy>() != null) return true;
+            if (hitCollider.GetComponentInParent<PlayerController>() != null) return true;
         }
         return false;
     }

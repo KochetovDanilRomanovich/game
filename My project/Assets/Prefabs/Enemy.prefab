@@ -530,8 +530,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: LucasoftArts.InfiniteCharacterForge.Runtime::LucasoftArts.InfiniteCharacterForge.PixelCharacterAnimator
   bakedAnimations: {fileID: 0}
-  startingAnimation: 0
-  restAnimation: 0
+  startingAnimation: 9
+  restAnimation: 9
   speed: 1
   useUnscaledTime: 0
   playing: 1
@@ -639,9 +639,9 @@ MonoBehaviour:
   m_GameObject: {fileID: 1500877596237376229}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 913f4c4fe4fac524884ae24d179de737, type: 3}
+  m_Script: {fileID: 11500000, guid: e4e5db70dfe6afb459fb34eaff2b7c8f, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: LucasoftArts.InfiniteCharacterForge.Runtime::HitFlash
+  m_EditorClassIdentifier: Assembly-CSharp::HitFlash
   flashColor: {r: 1, g: 0, b: 0, a: 1}
   duration: 0.15
   blinkInterval: 0.035
